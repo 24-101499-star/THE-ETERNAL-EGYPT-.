@@ -54,20 +54,4 @@ document.addEventListener("DOMContentLoaded", () => {
     const viewer = document.querySelector(".stage model-viewer");
     viewer.setAttribute("src", artifact.model);
     viewer.setAttribute("alt", `3D model of ${artifact.name}`);
-
-    showQrCode();
 });
-
-// Desktop only: a QR code of this page's own address, so a phone opens the same artifact.
-// The phone must be able to reach that address (a deployed site, not localhost).
-function showQrCode() {
-    if (typeof qrcode === "undefined" || !location.protocol.startsWith("http")) return;
-
-    const qr = qrcode(0, "M");
-    qr.addData(location.href);
-    qr.make();
-
-    const box = document.querySelector(".ar-scan");
-    box.querySelector("img").src = qr.createDataURL(4, 8);
-    box.hidden = false;
-}

@@ -86,7 +86,13 @@ function setupArButtons() {
             const viewer = document.querySelector("model-viewer");
             if (!viewer) return;
 
-            if (viewer.canActivateAR) viewer.activateAR();
+            // phones open AR right away; elsewhere show the note, or scroll to the model
+            if (viewer.canActivateAR) {
+                viewer.activateAR();
+                return;
+            }
+            const note = document.querySelector(".ar-note");
+            if (note) note.hidden = false;
             else viewer.scrollIntoView({ behavior: "smooth", block: "center" });
         });
     });

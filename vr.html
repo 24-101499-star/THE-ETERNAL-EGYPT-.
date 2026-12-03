@@ -5,7 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VR Temple | Grand Egyptian Museum</title>
-    <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
+    <link rel="preload" href="js/vendor/draco/draco_decoder.wasm" as="fetch" crossorigin>
+    <script src="js/vendor/aframe.min.js"></script>
 
     <style>
         body { margin: 0; overflow: hidden; }
@@ -37,6 +38,17 @@
             display: inline-block; min-width: 1.4em; padding: .05em .5em; margin: 0 .3em;
             border-radius: .4em; background: #e8c35a; color: #0a2347; font-weight: 800; text-align: center;
         }
+        /* move buttons, shown on touch screens only */
+        #touch-move {
+            position: fixed; left: 16px; bottom: calc(20px + env(safe-area-inset-bottom));
+            z-index: 6; display: none; flex-direction: column; gap: 10px;
+        }
+        #touch-move button {
+            width: 60px; height: 60px; border: 2px solid #C7993D; border-radius: 50%;
+            background: rgba(5, 5, 3, .6); color: #F3EBD3; font-size: 24px;
+            touch-action: none; user-select: none; -webkit-user-select: none;
+        }
+        @media (pointer: coarse) { #touch-move { display: flex; } }
         .back-link {
             position: fixed; top: 20px; left: 20px; z-index: 11;
             padding: 10px 18px; border-radius: 999px; background: #C7993D; color: #050503;
@@ -51,19 +63,22 @@
 
     <div id="loading">Loading your temple...</div>
     <div id="info-slot"></div>
+    <div id="touch-move">
+        <button type="button" data-key="KeyW" aria-label="Move forward">&#9650;</button>
+        <button type="button" data-key="KeyS" aria-label="Move back">&#9660;</button>
+    </div>
 
 
     <a-scene
         auto-quality="target: 58; minRatio: 0.5; maxRatio: 1.25"
         info-hotspots
         renderer="antialias: false; powerPreference: high-performance; precision: medium; alpha: false"
-        gltf-model="dracoDecoderPath: https://www.gstatic.com/draco/versioned/decoders/1.5.6/"
+        gltf-model="dracoDecoderPath: js/vendor/draco/"
         webxr="referenceSpaceType: local-floor"
         vr-mode-ui="enabled: true">
 
         <a-entity
             id="room"
-            gltf-model="url(assets/models/temple.glb)"
             static-model
             position="0 0 0"
             rotation="0 0 0"
@@ -883,10 +898,45 @@
             }
         });
 
+        // holding a touch button works like holding the matching keyboard key
+        document.querySelectorAll('#touch-move button').forEach((button) => {
+            const set = (down) => {
+                const fly = document.querySelector('#rig').components['free-fly'];
+                if (fly) fly.keys[button.dataset.key] = down;
+            };
+            button.addEventListener('pointerdown', (e) => { button.setPointerCapture(e.pointerId); set(true); });
+            ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((type) => button.addEventListener(type, () => set(false)));
+            button.addEventListener('contextmenu', (e) => e.preventDefault());
+        });
+
         const room = document.querySelector('#room');
         const loading = document.querySelector('#loading');
         room.addEventListener('model-loaded', () => { loading.style.display = 'none'; });
         room.addEventListener('model-error', () => { loading.textContent = 'Could not load the 3D model.'; });
+
+        // download the temple here so the visitor can see how far it got
+        async function loadTemple() {
+            const response = await fetch('assets/models/temple.glb');
+            if (!response.ok) throw new Error(response.status);
+
+            const total = Number(response.headers.get('content-length'));
+            const reader = response.body.getReader();
+            const chunks = [];
+            let received = 0;
+
+            for (;;) {
+                const { done, value } = await reader.read();
+                if (done) break;
+                chunks.push(value);
+                received += value.length;
+                if (total) loading.textContent = 'Loading your temple... ' + Math.min(100, Math.round(received / total * 100)) + '%';
+            }
+
+            loading.textContent = 'Preparing your temple...';
+            room.setAttribute('gltf-model', 'url(' + URL.createObjectURL(new Blob(chunks)) + ')');
+        }
+
+        loadTemple().catch(() => { loading.textContent = 'Could not load the 3D model. Please reload the page.'; });
     </script>
 
 </body>

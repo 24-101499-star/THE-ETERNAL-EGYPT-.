@@ -12,8 +12,8 @@
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/artifact.css">
 
-    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+    <script>self.ModelViewerElement = { dracoDecoderLocation: "js/vendor/draco/" };</script>
+    <script type="module" src="js/vendor/model-viewer.min.js"></script>
     <script src="js/main.js" defer></script>
     <script src="js/artifact.js" defer></script>
 </head>
@@ -60,6 +60,7 @@
             <h1 class="display"></h1>
             <blockquote class="info-text"></blockquote>
             <button class="btn ar-btn" type="button">AR EXPERIENCE</button>
+            <p class="ar-note" role="status" hidden>AR works on phones and tablets. Open this page there to try it.</p>
         </div>
     </div>
 
@@ -76,11 +77,6 @@
     </model-viewer>
 
     <p class="plate"></p>
-
-    <figure class="ar-scan" hidden>
-        <img alt="QR code that opens this artifact on your phone">
-        <figcaption>Scan to view in AR</figcaption>
-    </figure>
 </main>
 
 </body>

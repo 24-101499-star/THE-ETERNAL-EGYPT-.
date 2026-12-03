@@ -105,6 +105,16 @@
 
 .collection-item .btn { margin-top: 40px; }
 
+/* Desktop: sizes follow the window height so the king's eyes show without scrolling.
+   The mask stays narrower than its 480px file, so it is never stretched. */
+@media (min-width: 1200px) {
+    .collection-hero { padding-top: clamp(130px, 18vh, 180px); }
+    .collection-hero .eyebrow { margin-bottom: 12px; }
+    .collection-hero .display { font-size: min(84px, 10vh); }
+    .collection-hero-lead { margin-top: 18px; }
+    .collection-hero-mask { width: min(420px, 48vh); margin-top: 12px; }
+}
+
 @media (max-width: 1199px) {
     .collection-hero { padding-top: 170px; }
     .collection-hero-mask { width: min(460px, 84%); }
