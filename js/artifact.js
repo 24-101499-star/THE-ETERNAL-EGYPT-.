@@ -4,6 +4,7 @@
 const ARTIFACTS = {
     nefertem: {
         name: "Tutankhamun as Nefertem",
+        plate: "TUTANKHAMUN AS NEFERTEM",
         eyebrow: "Historical Context",
         title: ["The Lotus Bust", "of the Young King"],
         text: "Dynasty XVIII, ca. 1336–1327 BC. Discovered in the Valley of the Kings. <em>Depicts Tutankhamun emerging from a blue lotus blossom, symbolizing rebirth and eternal divine nature.</em> <span class=\"gold\">Material</span>: <em>Stuccoed and painted wood.</em>",
@@ -47,10 +48,26 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelector(".info-panel .eyebrow").textContent = artifact.eyebrow;
     document.querySelector(".info-panel .display").innerHTML = artifact.title.map((line) => `<span>${line}</span>`).join("");
     document.querySelector(".info-text").innerHTML = artifact.text;
-    document.querySelector(".plate").textContent = artifact.name;
+    document.querySelector(".plate").textContent = artifact.plate || artifact.name;
 
     // use attributes: the model-viewer script may not have loaded yet
     const viewer = document.querySelector(".stage model-viewer");
     viewer.setAttribute("src", artifact.model);
     viewer.setAttribute("alt", `3D model of ${artifact.name}`);
+
+    showQrCode();
 });
+
+// Desktop only: a QR code of this page's own address, so a phone opens the same artifact.
+// The phone must be able to reach that address (a deployed site, not localhost).
+function showQrCode() {
+    if (typeof qrcode === "undefined" || !location.protocol.startsWith("http")) return;
+
+    const qr = qrcode(0, "M");
+    qr.addData(location.href);
+    qr.make();
+
+    const box = document.querySelector(".ar-scan");
+    box.querySelector("img").src = qr.createDataURL(4, 8);
+    box.hidden = false;
+}

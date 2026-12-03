@@ -17,6 +17,8 @@
 
 html { scroll-behavior: smooth; }
 
+section[id] { scroll-margin-top: 120px; }
+
 body {
     margin: 0;
     background: #000;

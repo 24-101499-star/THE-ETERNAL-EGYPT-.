@@ -1,10 +1,16 @@
 /* Artifact detail page.
    The "stage" keeps the same aspect ratio as its museum photo, so the model,
    the info card and the name plate can be placed in % and stay lined up
-   with the display case and plinth in the photo. */
+   with the display case and plinth in the photo.
+   Text inside the stage is sized in cqw (% of the stage width) so it scales
+   together with the photo. Each value = design px / design frame width. */
 
 .stage {
+    container-type: inline-size;
     position: relative;
+    /* don't grow much taller than the window on wide screens */
+    width: min(100%, max(1280px, 100vh * 1121 / 712));
+    margin: 0 auto;
     aspect-ratio: 1121 / 712;
     background: url("../assets/images/museum-hall.webp") center / cover no-repeat;
 }
@@ -26,10 +32,36 @@
     margin: 0;
     transform: translateX(-50%);
     color: #DADADA;
-    font-size: clamp(14px, 1.6vw, 24px);
+    font-size: 1.45cqw;
     font-weight: 700;
     text-align: center;
     text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+
+/* QR code under the display case (desktop only) */
+
+.ar-scan {
+    position: absolute;
+    top: 79%;
+    left: 38.5%;
+    margin: 0;
+    transform: translateX(-50%);
+    text-align: center;
+}
+
+.ar-scan img {
+    display: block;
+    width: max(80px, 6.5cqw);
+    margin: 0 auto 6px;
+    border-radius: 4px;
+    image-rendering: pixelated;
+}
+
+.ar-scan figcaption {
+    font-size: max(10px, 0.8cqw);
+    text-transform: uppercase;
+    white-space: nowrap;
 }
 
 
@@ -39,35 +71,37 @@
     position: absolute;
     top: 23%;
     right: 3.6%;
-    width: min(455px, 36%);
-    padding: 14px;
+    width: 36%;
+    padding: 1.1cqw;
     border: 2px solid var(--gold);
-    border-radius: 24px;
+    border-radius: 1.9cqw;
     background: linear-gradient(160deg, #3a2a0c, #0b0904 60%);
     box-shadow: 0 0 30px rgba(199, 153, 61, 0.35);
 }
 
 .info-panel {
-    padding: 36px 32px;
+    padding: 2.8cqw 2.4cqw;
     border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 16px;
+    border-radius: 1.25cqw;
     background: linear-gradient(160deg, rgba(14, 32, 66, 0.96), rgba(6, 16, 36, 0.96));
 }
 
+.info-panel .eyebrow { font-size: 0.94cqw; }
+
 .info-panel .display {
-    margin-bottom: 22px;
-    font-size: 36px;
+    margin-bottom: 1.7cqw;
+    font-size: 2.8cqw;
 }
 
 .info-text {
     position: relative;
     margin: 0;
-    padding-left: 20px;
+    padding-left: 1.5cqw;
     border-left: 2px solid var(--cream);
     color: var(--text);
-    font-size: 15px;
+    font-size: 1.17cqw;
     line-height: 1.4;
-    letter-spacing: 2.6px;
+    letter-spacing: 0.17em;
     text-transform: uppercase;
 }
 
@@ -75,22 +109,24 @@
 .info-text::before {
     content: "\201C";
     position: absolute;
-    top: -12px;
-    left: -9px;
+    top: -0.35em;
+    left: -0.27em;
     padding-bottom: 4px;
     background: #0c1c3a;
     color: var(--cream);
-    font: 700 34px/1 "Cormorant Garamond", serif;
+    font: 700 2.3em/1 "Cormorant Garamond", serif;
 }
 
 .info-text .gold { color: var(--gold); }
 
-.info-panel .btn { margin-top: 24px; }
+/* the design has no AR button on desktop; the QR code takes its place */
+.info-panel .btn { display: none; }
 
 
 /* Tablet + mobile use the tall corridor photo and put the card above the case */
 @media (max-width: 1199px) {
     .stage {
+        width: 100%;
         aspect-ratio: 780 / 1341;
         background-image: url("../assets/images/museum-hall-portrait.webp");
         background-position: center bottom;
@@ -100,27 +136,33 @@
         top: 12.5%;
         left: 50%;
         right: auto;
-        width: min(400px, 100% - 40px);
+        width: 54%;
+        padding: 1.9cqw;
+        border-radius: 3.2cqw;
         transform: translateX(-50%);
     }
 
-    .info-panel { padding: 30px 28px; }
-    .info-text { font-size: 14px; }
+    .info-panel { padding: 4cqw 3.8cqw; border-radius: 2.1cqw; }
+    .info-panel .eyebrow { font-size: 1.6cqw; }
+    .info-panel .display { margin-bottom: 2.9cqw; font-size: 4.8cqw; }
+    .info-text { padding-left: 2.2cqw; font-size: 1.85cqw; }
+    .info-panel .btn { display: inline-flex; margin-top: 3.2cqw; padding: 1.6cqw 2.4cqw; font-size: 1.9cqw; }
 
     .stage model-viewer { top: 57%; left: 50%; width: 50%; height: 23%; }
-    .plate { top: 87.5%; left: 50%; width: 60%; font-size: 20px; }
+    .plate { top: 87.5%; left: 50%; width: 60%; font-size: 2.7cqw; }
+    .ar-scan { display: none; }
 }
 
 @media (max-width: 639px) {
     .stage { aspect-ratio: 402 / 875; }
 
-    .info-card { top: 14%; width: calc(100% - 64px); padding: 10px; border-radius: 18px; }
-    .info-panel { padding: 22px 20px; border-radius: 12px; }
-    .info-panel .display { margin-bottom: 12px; font-size: 26px; }
-    .info-text { padding-left: 12px; font-size: 10px; letter-spacing: 1.8px; }
-    .info-text::before { top: -8px; left: -7px; font-size: 24px; }
-    .info-panel .btn { margin-top: 16px; padding: 9px 18px; font-size: 11px; }
+    .info-card { top: 14%; width: 84%; padding: 2.5cqw; border-radius: 4.5cqw; }
+    .info-panel { padding: 5.2cqw 5cqw; border-radius: 3cqw; }
+    .info-panel .eyebrow { font-size: max(8px, 2.2cqw); }
+    .info-panel .display { margin-bottom: 3cqw; font-size: 6.5cqw; }
+    .info-text { padding-left: 3cqw; font-size: max(9px, 2.5cqw); }
+    .info-panel .btn { margin-top: 4cqw; padding: 9px 18px; font-size: 11px; }
 
     .stage model-viewer { width: 70%; }
-    .plate { width: 80%; font-size: 16px; }
+    .plate { width: 80%; font-size: 4cqw; }
 }

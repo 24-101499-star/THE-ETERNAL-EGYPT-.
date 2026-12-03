@@ -6,7 +6,10 @@
     padding: 210px 20px 0;
     text-align: center;
     border-bottom: 3px solid var(--gold-bright);
-    background: radial-gradient(45% 55% at 50% 40%, rgba(199, 120, 20, 0.55), transparent 75%), #000;
+    background:
+        linear-gradient(to top, rgba(255, 180, 30, 0.45), transparent 60px),
+        radial-gradient(45% 55% at 50% 40%, rgba(199, 120, 20, 0.55), transparent 75%),
+        #000;
 }
 
 .collection-hero-bg {
@@ -33,12 +36,13 @@
 .collection-hero-mask {
     position: relative;
     display: block;
-    width: min(420px, 80%);
+    width: min(650px, 84%);
     height: auto;
-    margin: 30px auto 0;
+    margin: 30px auto -30px;   /* tucks the base behind the divider, as in the design */
 }
 
 .collection-list {
+    position: relative;
     background: url("../assets/images/hieroglyph-wall.webp") right top / 100% auto repeat-y;
 }
 
@@ -63,6 +67,26 @@
     border-bottom: 3px solid var(--gold-bright);
 }
 
+/* gold winged emblem sitting on every divider, including under the hero and above the footer */
+.collection-item::after,
+.collection-list::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    width: clamp(180px, 24vw, 300px);
+    aspect-ratio: 640 / 248;
+    background: url("../assets/images/winged-emblem.webp") center / contain no-repeat;
+    pointer-events: none;
+}
+
+.collection-item::after { top: 15px; transform: translate(-50%, -50%); }
+.collection-item:first-child::after { top: 0; }
+.collection-list::after { bottom: 0; transform: translate(-50%, 50%); }
+
+/* keep the emblem above the footer */
+.collection-list { z-index: 1; }
+
 .collection-item h2 {
     margin: 0;
     color: #E0E0E0;
@@ -83,6 +107,7 @@
 
 @media (max-width: 1199px) {
     .collection-hero { padding-top: 170px; }
+    .collection-hero-mask { width: min(460px, 84%); }
     .collection-item { padding: 90px 20px 80px; }
 }
 

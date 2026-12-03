@@ -1,4 +1,3 @@
-// Shared page behaviour: mobile menu, hero animation, scroll effects, AR button, newsletter.
 
 document.addEventListener("DOMContentLoaded", () => {
     setupMenu();
@@ -37,7 +36,7 @@ function setupMenu() {
             button.focus();
         }
 
-        // keep Tab inside the menu while it is open
+      
         if (e.key === "Tab") {
             const first = button;
             const last = links[links.length - 1];
@@ -51,15 +50,12 @@ function setupMenu() {
         }
     });
 
-    // the menu only exists below 1200px, so close it if the window gets wider
+   
     matchMedia("(min-width: 1200px)").addEventListener("change", (e) => {
         if (e.matches) setOpen(false);
     });
 }
 
-
-// Slide the pharaoh in once its own image has loaded
-// (window "load" would also wait for the video and the gif).
 function setupHeroAnimation() {
     const pharaoh = document.querySelector(".hero-pharaoh");
     if (!pharaoh) return;
@@ -71,8 +67,7 @@ function setupHeroAnimation() {
 }
 
 
-// The gold relics in the Chronicle section slide in on hover (desktop).
-// Touch screens have no hover, so also trigger them when the section scrolls into view.
+
 function setupChronicleReveal() {
     const section = document.querySelector(".chronicle");
     if (!section || !("IntersectionObserver" in window)) return;
@@ -85,8 +80,6 @@ function setupChronicleReveal() {
 }
 
 
-// "AR Experience" buttons open AR on phones that support it.
-// Elsewhere they just bring the 3D model into view.
 function setupArButtons() {
     document.querySelectorAll(".ar-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -100,7 +93,7 @@ function setupArButtons() {
 }
 
 
-// No mailing-list backend yet, so just confirm the address was received.
+
 function setupNewsletter() {
     const form = document.querySelector(".newsletter");
     if (!form) return;

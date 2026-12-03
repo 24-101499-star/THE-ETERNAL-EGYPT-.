@@ -367,7 +367,7 @@
     width: 91%;
     max-width: none;
     height: auto;
-    margin: 0 0 -24px -11%;
+    margin: 0 0 0 -11%;
 }
 
 
@@ -439,20 +439,28 @@
     .echoes-text { width: auto; margin: 0 37px 0 40%; }
     .echoes-text .display { font-size: 64px; }
     .echoes-text .caps-text { font-size: 13px; letter-spacing: 2.6px; }
-    .echoes-mask { width: 1116px; margin: 20px 0 -25px -365px; }
+    .echoes-mask { width: 1116px; margin: 20px 0 0 -365px; }
+}
+
+
+/* wide tablets: the portrait is narrower than the screen, so pin it to the right edge */
+@media (min-width: 900px) and (max-width: 1199px) {
+    .hero-pharaoh { left: auto; right: 0; }
 }
 
 
 /* ========== Mobile ========== */
 
 @media (max-width: 639px) {
-    .hero { height: max(155vw, 520px); }
+    /* same framing as the design: the portrait fills the section height, nose near the middle */
+    .hero { height: max(180vw, 640px); }
     .hero::before { width: 600px; }
-    .hero-pharaoh { left: 30%; }
-    .hero-text { top: 170px; left: 20px; max-width: 46%; }
+    .hero-pharaoh { left: -3%; height: 102%; }   /* the file has a thin empty strip at the bottom */
+    .hero-text .eyebrow { font-size: clamp(7px, 2.1vw, 9px); letter-spacing: 0.12em; white-space: nowrap; }
+    .hero-text { top: max(160px, 50vw); left: 20px; max-width: 44%; }
     .hero-text .display { font-size: clamp(42px, 13vw, 56px); }
-    .hero-lead { margin: 16px 0 14px; font-size: 15px; }
-    .hero-text .btn-lg { padding: 10px 14px; font-size: 11px; }
+    .hero-lead { max-width: 11em; margin: 16px 0 18px; font-size: clamp(13px, 3.9vw, 16px); }
+    .hero-text .btn-lg { padding: 10px 14px; font-size: 11px; white-space: nowrap; }
 
     /* the design keeps this text in a narrow left column */
     .chronicle { justify-content: flex-start; padding: 45px 0 60px; }
@@ -485,9 +493,10 @@
     .ar-text .caps-text { margin-top: 22px; font-size: 10px; }
     .ar-model model-viewer { height: 560px; }
 
-    .echoes { padding-top: 160px; }
-    .echoes-text { margin: 0 14px 0 50%; }
-    .echoes-text .display { margin-bottom: 20px; font-size: 38px; }
-    .echoes-text .caps-text { font-size: 13px; letter-spacing: 2.9px; line-height: 1.55; }
-    .echoes-mask { width: 108%; margin: 5px 0 -60px -23%; }
+    /* full width, left aligned on phones so the text has room to breathe */
+    .echoes { padding-top: 80px; }
+    .echoes-text { margin: 0; padding: 0 24px; text-align: left; }
+    .echoes-text .display { margin-bottom: 20px; font-size: 42px; }
+    .echoes-text .caps-text { font-size: 12px; letter-spacing: 2px; line-height: 1.7; }
+    .echoes-mask { width: 108%; margin: 5px 0 0 -23%; }
 }
